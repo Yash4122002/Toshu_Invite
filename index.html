@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Toshavi ❤️</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      height:100vh;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      font-family:'Segoe UI', sans-serif;
+      background:linear-gradient(135deg,#ffd6e7,#fff0f5);
+      text-align:center;
+      position:relative;
+    }
+
+    h1{
+      font-size:3rem;
+      color:#d63384;
+      margin-bottom:20px;
+      animation:fadeIn 1.5s ease;
+      z-index:2;
+    }
+
+    p{
+      font-size:1.3rem;
+      color:#880e4f;
+      max-width:600px;
+      padding:0 20px;
+      line-height:1.6;
+      margin-top:20px;
+      z-index:2;
+      animation:fadeIn 2s ease;
+    }
+
+    /* MAIN HEART */
+
+    .heart{
+      width:120px;
+      height:120px;
+      background:#ff4d6d;
+      position:relative;
+      transform:rotate(-45deg);
+      animation:heartbeat 1s infinite;
+      z-index:2;
+      margin:20px 0;
+    }
+
+    .heart::before,
+    .heart::after{
+      content:"";
+      width:120px;
+      height:120px;
+      background:#ff4d6d;
+      border-radius:50%;
+      position:absolute;
+    }
+
+    .heart::before{
+      top:-60px;
+      left:0;
+    }
+
+    .heart::after{
+      left:60px;
+      top:0;
+    }
+
+    /* BUTTON AREA */
+
+    .btn-container{
+      margin-top:40px;
+      position:relative;
+      width:350px;
+      height:140px;
+      z-index:2;
+    }
+
+    button{
+      padding:14px 28px;
+      border:none;
+      border-radius:40px;
+      font-size:1rem;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s ease;
+    }
+
+    #yes{
+      background:#ff4d6d;
+      color:white;
+      box-shadow:0 4px 15px rgba(255,77,109,0.4);
+    }
+
+    #yes:hover{
+      transform:scale(1.1);
+    }
+
+    #no{
+      background:white;
+      color:#d63384;
+      position:absolute;
+      left:180px;
+      top:0;
+    }
+
+    /* FLOATING HEARTS */
+
+    .floating-heart{
+      position:fixed;
+      bottom:-20px;
+      font-size:20px;
+      animation:floatUp linear infinite;
+      opacity:0.7;
+      z-index:1;
+      pointer-events:none;
+    }
+
+    @keyframes floatUp{
+
+      0%{
+        transform:translateY(0) scale(0.5);
+        opacity:0;
+      }
+
+      20%{
+        opacity:1;
+      }
+
+      100%{
+        transform:translateY(-110vh) scale(1.5);
+        opacity:0;
+      }
+    }
+
+    /* ANIMATIONS */
+
+    @keyframes heartbeat{
+
+      0%{
+        transform:rotate(-45deg) scale(1);
+      }
+
+      50%{
+        transform:rotate(-45deg) scale(1.1);
+      }
+
+      100%{
+        transform:rotate(-45deg) scale(1);
+      }
+    }
+
+    @keyframes fadeIn{
+
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <h1>Hey Toshavi ❤️</h1>
+
+  <div class="heart"></div>
+
+  <p>
+    Every moment with you feels special ✨ <br>
+    So... will you go on a cute date with me? 💖
+  </p>
+
+  <div class="btn-container">
+
+    <!-- YES BUTTON FORM -->
+
+    <form
+      action="https://formsubmit.co/yashdarokar2002@gmail.com"
+      method="POST"
+    >
+
+      <input
+        type="hidden"
+        name="_subject"
+        value="Toshavi said YES ❤️"
+      >
+
+      <input
+        type="hidden"
+        name="_captcha"
+        value="false"
+      >
+
+      <button id="yes" type="submit">
+        Yes 💕
+      </button>
+
+    </form>
+
+    <!-- NO BUTTON -->
+
+    <button id="no">
+      No 😢
+    </button>
+
+  </div>
+
+  <script>
+
+    const noBtn = document.getElementById("no");
+
+    /* MOVING NO BUTTON */
+
+    function moveButton(){
+
+      const padding = 20;
+
+      const maxX =
+        window.innerWidth -
+        noBtn.offsetWidth -
+        padding;
+
+      const maxY =
+        window.innerHeight -
+        noBtn.offsetHeight -
+        padding;
+
+      const randomX =
+        Math.floor(Math.random() * maxX);
+
+      const randomY =
+        Math.floor(Math.random() * maxY);
+
+      noBtn.style.position = "fixed";
+
+      noBtn.style.left = randomX + "px";
+
+      noBtn.style.top = randomY + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveButton);
+
+    noBtn.addEventListener("click", (e) => {
+
+      e.preventDefault();
+
+      moveButton();
+
+    });
+
+    /* FLOATING HEARTS */
+
+    function createHeart(){
+
+      const heart = document.createElement("div");
+
+      heart.classList.add("floating-heart");
+
+      const hearts = ["❤️","💕","💖","💗"];
+
+      heart.innerHTML =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+      heart.style.left =
+        Math.random() * 100 + "vw";
+
+      heart.style.fontSize =
+        (Math.random() * 20 + 15) + "px";
+
+      heart.style.animationDuration =
+        (Math.random() * 3 + 4) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+
+        heart.remove();
+
+      }, 7000);
+    }
+
+    setInterval(createHeart, 250);
+
+  </script>
+
+</body>
+</html>
